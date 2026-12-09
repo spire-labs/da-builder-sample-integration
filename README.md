@@ -68,7 +68,8 @@ graph TB
 
 ### Prerequisites
 
-- **Rust 1.70+**
+- **Current stable Rust** (as used in CI). The Alloy 1.4.0 dependency requires
+  Rust 1.88 or newer, and newer compatible releases may require a newer compiler.
 - **Foundry**
 - **An Ethereum wallet**
 - **Testnet ETH** (see step 4 below)
@@ -82,7 +83,7 @@ graph TB
 
 1. **Clone and setup:**
 ```bash
-git clone <repository-url>
+git clone --recurse-submodules https://github.com/spire-labs/da-builder-sample-integration.git
 cd da-builder-sample-integration
 chmod +x scripts/setup.sh
 ./scripts/setup.sh
