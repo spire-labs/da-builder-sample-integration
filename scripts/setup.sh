@@ -2,12 +2,15 @@
 
 set -e  # Exit on any error
 
+# Resolve build paths relative to this checkout.
+CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
 echo "🚀 Setting up DA Builder Sample Integration"
 echo "==========================================="
 
 # Check if Rust is installed
-if ! command -v rustc &> /dev/null; then
-    echo "❌ Rust is not installed. Please install Rust first:"
+if ! command -v rustc &> /dev/null || ! command -v cargo &> /dev/null; then
+    echo "❌ Rust and Cargo are required. Please install Rust first:"
     echo "   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh"
     exit 1
 fi
@@ -24,7 +27,7 @@ echo "✅ Prerequisites check passed"
 
 # Install dependencies and build
 echo "📦 Installing dependencies and building..."
-forge install
+git submodule update --init --recursive
 echo "🔨 Building Solidity contracts and generating Rust bindings..."
 cargo build --release
 
